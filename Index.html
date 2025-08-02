@@ -1,0 +1,23 @@
+from PIL import Image
+import numpy as np
+
+# Путь к исходному изображению (повторно после сброса среды)
+img_path = "/mnt/data/A_digital_rendering_features_a_CBCoin,_a_digital_t.png"
+
+# Загрузка изображения и конвертация в формат с альфа-каналом
+img = Image.open(img_path).convert("RGBA")
+
+# Преобразуем изображение в массив numpy
+data = np.array(img)
+r, g, b, a = data[..., 0], data[..., 1], data[..., 2], data[..., 3]
+
+# Создание маски для светлого фона (почти белого)
+white_mask = (r > 230) & (g > 230) & (b > 230)
+data[..., 3][white_mask] = 0  # Установка прозрачности
+
+# Сохранение нового изображения с прозрачным фоном
+transparent_img = Image.fromarray(data)
+output_path = "/mnt/data/CBCoin_transparent.png"
+transparent_img.save(output_path)
+
+output_path
